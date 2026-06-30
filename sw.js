@@ -1,4 +1,4 @@
-const CACHE = "touchgrass-offline-v1";
+const CACHE = "touchgrass-v1";
 
 const ASSETS = [
   "/",

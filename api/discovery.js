@@ -2,6 +2,11 @@ export const config = {
     runtime: 'edge'
 };
 
+import { verifySignedRequest } from '../lib/uwu-request-signing-server.js';
+
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY;
+
 const LOCATION_POOLS = {
     botanic: {
         common: ['a fallen orchid petal', 'a plant label stake', 'a tour map scrap', 'a seed pod'],
@@ -94,6 +99,18 @@ export default async function handler(req) {
     if (req.method !== 'POST') return new Response('Method not allowed', {
         status: 405
     });
+
+    if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
+        return new Response(JSON.stringify({ error: 'Signing not configured' }), { status: 503 });
+    }
+
+    const verification = await verifySignedRequest(req, {
+        supabaseUrl: SUPABASE_URL,
+        supabaseKey: SUPABASE_SERVICE_KEY,
+    });
+    if (!verification.valid) {
+        return new Response(JSON.stringify({ error: 'Unauthorized', reason: verification.reason }), { status: 401 });
+    }
 
     let body;
     try {

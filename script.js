@@ -1,5 +1,11 @@
 'use strict';
 
+import { initGuestKey, signedFetch } from '/lib/uwu-request-signing.js';
+
+// No login on this site — every visitor is anonymous, so a guest signing key
+// is requested unconditionally on load and awaited before any signedFetch() call.
+const guestKeyReady = initGuestKey('touch-grass-simulator');
+
 // ─── State ───────────
 const S = {
     screen: 'start', // 'start' | 'explore' | 'summary'
@@ -478,7 +484,8 @@ async function triggerDiscovery(x, y, rarity) {
     S.fetchQueue = true;
 
     try {
-        const res = await fetch('/api/discovery', {
+        await guestKeyReady;
+        const res = await signedFetch('/api/discovery', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -732,14 +739,16 @@ function escHtml(s) {
 
 async function fetchLeaderboard() {
     try {
-        const res = await fetch('/api/leaderboard');
+        await guestKeyReady;
+        const res = await signedFetch('/api/leaderboard');
         if (!res.ok) return [];
         return await res.json();
     } catch { return []; }
 }
 
 async function submitToLeaderboard(username) {
-    const res = await fetch('/api/leaderboard', {
+    await guestKeyReady;
+    const res = await signedFetch('/api/leaderboard', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

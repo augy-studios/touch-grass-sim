@@ -2,6 +2,8 @@ export const config = {
     runtime: 'edge'
 };
 
+import { verifySignedRequest } from '../lib/uwu-request-signing-server.js';
+
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_KEY;
 
@@ -18,6 +20,16 @@ export default async function handler(req) {
     if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
         return new Response(JSON.stringify({ error: 'Leaderboard not configured' }), {
             status: 503, headers: corsHeaders,
+        });
+    }
+
+    const verification = await verifySignedRequest(req, {
+        supabaseUrl: SUPABASE_URL,
+        supabaseKey: SUPABASE_SERVICE_KEY,
+    });
+    if (!verification.valid) {
+        return new Response(JSON.stringify({ error: 'Unauthorized', reason: verification.reason }), {
+            status: 401, headers: corsHeaders,
         });
     }
 
