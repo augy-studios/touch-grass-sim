@@ -1,6 +1,7 @@
 'use strict';
 
 import { initGuestKey, signedFetch } from '/lib/uwu-request-signing.js';
+import { glass } from '/glass.js';
 
 // No login on this site — every visitor is anonymous, so a guest signing key
 // is requested unconditionally on load and awaited before any signedFetch() call.
@@ -417,6 +418,7 @@ function render() {
     drawCelestial();
     drawGrass();
     drawRain();
+    glass.frame(); // straight after the drawing
     S.raf = requestAnimationFrame(render);
 }
 

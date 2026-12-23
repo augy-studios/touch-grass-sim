@@ -1,10 +1,15 @@
-const CACHE = "touchgrass-v2";
+const CACHE = "touchgrass-v3";
 
 const ASSETS = [
   "/",
   "/index.html",
   "/style.css",
   "/script.js",
+  "/liquid-glass.css",
+  "/liquid-glass.js",
+  "/glass-page.js",
+  "/glass.js",
+  "/lib/uwu-request-signing.js",
   "/tgs-main.png",
   "/favicon.ico",
   "/manifest.json"

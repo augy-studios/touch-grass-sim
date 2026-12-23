@@ -30,6 +30,7 @@
     <meta property="og:description" content="Go outside. Explore. Discover hidden things. Touch some grass!" />
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Jua">
+    <link rel="stylesheet" href="/liquid-glass.css">
     <link rel="stylesheet" href="/style.css">
     <meta name="theme-color" content="#ccffcc" />
 
@@ -78,6 +79,12 @@
             <button class="btn btn-primary" id="start-btn" style="width:100%">
                 🌱 Go Touch Some Grass
             </button>
+
+            <div class="quality-row" role="group" aria-label="Graphics quality">
+                <span>Graphics</span>
+                <button class="btn btn-secondary" type="button" data-glass-quality="high" aria-pressed="true">High</button>
+                <button class="btn btn-secondary" type="button" data-glass-quality="low" aria-pressed="false">Low</button>
+            </div>
         </div>
     </div>
 
