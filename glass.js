@@ -3,6 +3,7 @@
 
 import { createLiquidGlass } from './liquid-glass.js';
 import { bindQuality, getQuality, onQuality } from './glass-page.js';
+import { startBlobs } from './glass-blobs.js';
 
 export const glass = createLiquidGlass({
     source: () => document.getElementById('grass-canvas'),
@@ -15,6 +16,7 @@ export const glass = createLiquidGlass({
 });
 
 bindQuality();
+startBlobs();
 const follow = (quality) => glass.setEnabled(quality !== 'low');
 onQuality(follow);
 follow(getQuality());

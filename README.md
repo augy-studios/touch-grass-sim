@@ -22,6 +22,6 @@ Go outside. Explore. Discover hidden things. Touch some grass!
 The start and summary dialogs, the HUD and the install banner are liquid glass, to
 [docs/liquid-glass-spec.md](docs/liquid-glass-spec.md). They are drawn over the
 grass canvas by `liquid-glass.js`, which needs WebGL2; without it the frosted
-CSS glass shows. `liquid-glass.js`, `glass-page.js` and `liquid-glass.css` are
+CSS glass shows. `liquid-glass.js`, `glass-page.js`, `glass-blobs.js` and `liquid-glass.css` are
 copied from the spec unchanged; `glass.js` says what is glass here. Graphics
 Low on the start screen brings back the frosted glass.

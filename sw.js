@@ -1,4 +1,4 @@
-const CACHE = "touchgrass-v3";
+const CACHE = "touchgrass-v4";
 
 const ASSETS = [
   "/",
@@ -7,6 +7,7 @@ const ASSETS = [
   "/script.js",
   "/liquid-glass.css",
   "/liquid-glass.js",
+  "/glass-blobs.js",
   "/glass-page.js",
   "/glass.js",
   "/lib/uwu-request-signing.js",
